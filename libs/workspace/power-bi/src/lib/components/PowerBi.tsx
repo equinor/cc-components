@@ -1,4 +1,4 @@
-import { Suspense, useRef } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import { Loading } from './loading';
 import { chevron_down, chevron_up } from '@equinor/eds-icons';
 import { Icon } from '@equinor/eds-core-react';
@@ -32,10 +32,10 @@ export interface PowerBiProps {
   eventHandlers?: Map<string, EventHandler>;
 }
 
-const client = new QueryClient();
-
 export const PowerBi = (props: PowerBiProps) => {
   const { reportUri, ErrorComponent } = props;
+  // Per-mount client so cached embed info (and its access check) is not reused across context switches
+  const [client] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
       <PowerBiBootstrap />
