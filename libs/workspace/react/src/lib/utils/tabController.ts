@@ -8,7 +8,6 @@ type TabControllerArgs = {
   tabs: Tab[];
 };
 export function createTabController({ defaultTab, tabs }: TabControllerArgs): StoreApi<TabController> {
-  const appInsights = (window as any).ai as ApplicationInsights | undefined;
   const activeTab = tabs.find((s) => s.name === defaultTab);
   if (!activeTab) {
     throw new Error('No active tab');
@@ -17,6 +16,7 @@ export function createTabController({ defaultTab, tabs }: TabControllerArgs): St
   const store = createStore<TabController>((set, get) => ({
     activeTab: activeTab.name,
     setActiveTab: (name: string) => {
+      const appInsights = (window as any).ai as ApplicationInsights | undefined;
       appInsights?.trackEvent({ name: 'TabChanged', properties: { tabName: name } });
       set({ activeTab: name });
     },
