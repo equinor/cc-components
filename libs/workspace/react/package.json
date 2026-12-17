@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "build": "tsup",
-    "build:prod": "tsup"
+    "build:prod": "tsup",
+    "test": "vitest run"
   },
   "exports": {
     ".": {

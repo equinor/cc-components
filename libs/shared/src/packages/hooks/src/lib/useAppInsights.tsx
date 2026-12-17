@@ -1,4 +1,4 @@
-import React, { createContext, ReactElement, useContext, useEffect } from 'react';
+import React, { createContext, ReactElement, useContext, useLayoutEffect } from 'react';
 import {
   ApplicationInsights,
   BaseTelemetryPlugin,
@@ -75,7 +75,7 @@ export const AppInsightsProvider = ({
     appInsights.addTelemetryInitializer(filterUnwantedLogs);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     appInsights?.loadAppInsights();
     appInsights?.trackPageView();
 

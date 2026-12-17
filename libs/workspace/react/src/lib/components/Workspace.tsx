@@ -41,6 +41,13 @@ export type TabController = {
 export function Workspace({ tabs, defaultTab, Sidesheet = () => <></>, providers, events }: WorkspaceProps) {
   const tabController = useRef(createTabController({ defaultTab, tabs }));
 
+  useEffect(() => {
+    (window as any).ai?.trackEvent({
+      name: 'TabShown',
+      properties: { tabName: tabController.current.getState().activeTab },
+    });
+  }, []);
+
   return (
     <WorkspaceWrapper id="workspace_root">
       <TabProvider.Provider key={'tab_controller'} value={tabController.current}>
